@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淡水咖啡廳 Tamsui Cafe | 讓心在河畔深呼吸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        .animate-fadeInUp { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-slowZoom { animation: slowZoom 25s infinite alternate ease-in-out; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-600 { animation-delay: 0.6s; }
+        
+        .nav-transparent { background-color: transparent; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .nav-solid { background-color: #1e3a8a; padding-top: 0.75rem; padding-bottom: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        .mobile-menu-open { display: block !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- 導覽列 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 nav-transparent">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-[0.2em] text-white">
+                淡水咖啡廳
+            </div>
+
+            <!-- 桌面版選單 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="transition-colors font-bold text-white/90 hover:text-blue-400 text-sm tracking-widest uppercase">首頁</a>
+                <a href="#about" class="transition-colors font-bold text-white/90 hover:text-blue-400 text-sm tracking-widest uppercase">關於我們</a>
+                <a href="#features" class="transition-colors font-bold text-white/90 hover:text-blue-400 text-sm tracking-widest uppercase">獨家特色</a>
+                <a href="#menu" class="transition-colors font-bold text-white/90 hover:text-blue-400 text-sm tracking-widest uppercase">精選菜單</a>
+                <a href="#gallery" class="transition-colors font-bold text-white/90 hover:text-blue-400 text-sm tracking-widest uppercase">河畔寫真</a>
+                <a href="#contact" class="transition-colors font-bold text-white/90 hover:text-blue-400 text-sm tracking-widest uppercase">聯絡資訊</a>
+            </div>
+
+            <!-- 行動版選單按鈕 -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white focus:outline-none">
+                    <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 行動版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-900 absolute top-full left-0 w-full shadow-2xl">
+            <div class="flex flex-col p-8 space-y-6">
+                <a href="#home" class="mobile-link text-xl text-white font-bold py-2 border-b border-blue-800">首頁</a>
+                <a href="#about" class="mobile-link text-xl text-white font-bold py-2 border-b border-blue-800">關於我們</a>
+                <a href="#features" class="mobile-link text-xl text-white font-bold py-2 border-b border-blue-800">獨家特色</a>
+                <a href="#menu" class="mobile-link text-xl text-white font-bold py-2 border-b border-blue-800">精選菜單</a>
+                <a href="#gallery" class="mobile-link text-xl text-white font-bold py-2 border-b border-blue-800">河畔寫真</a>
+                <a href="#contact" class="mobile-link text-xl text-white font-bold py-2 border-b border-blue-800">聯絡資訊</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 區塊 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-950/70 via-blue-900/40 to-slate-50 z-10"></div>
+        <img 
+          src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=2000" 
+          alt="淡水咖啡廳景觀" 
+          class="absolute inset-0 w-full h-full object-cover animate-slowZoom"
+        />
+        <div class="relative z-20 text-center px-6 max-w-5xl">
+            <div class="mb-6 inline-block bg-blue-600 px-4 py-1 rounded-full text-white text-xs tracking-widest animate-fadeInUp opacity-0">EST. 2014</div>
+            <h1 class="text-white text-5xl md:text-8xl font-black mb-10 drop-shadow-2xl animate-fadeInUp delay-200 opacity-0 leading-tight">
+                讓心在河畔<br /><span class="text-blue-400 italic">深呼吸</span>
+            </h1>
+            <p class="text-white/95 text-lg md:text-2xl mb-12 max-w-3xl mx-auto animate-fadeInUp delay-400 opacity-0 font-light">
+                在淡水最美的角落，與職人咖啡開啟一場關於寧靜的對話。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6 animate-fadeInUp delay-600 opacity-0">
+                <a href="#menu" class="bg-blue-600 hover:bg-blue-700 text-white px-12 py-5 rounded-full font-bold transition-all shadow-2xl flex items-center justify-center text-lg">
+                    開啟美味旅程 <i data-lucide="chevron-right" class="ml-2 w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於我們 -->
+    <section id="about" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative group">
+                <div class="absolute -top-4 -left-4 w-full h-full bg-blue-100 rounded-3xl -z-10 group-hover:-top-6 group-hover:-left-6 transition-all duration-500"></div>
+                <img 
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1000" 
+                    alt="店內空間" 
+                    class="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
+                />
+            </div>
+            <div>
+                <span class="text-blue-600 font-black tracking-widest uppercase text-sm mb-4 block">Our Story</span>
+                <h2 class="text-4xl md:text-5xl font-black mb-8 text-blue-950 leading-tight">隱身於老街末端的<br />藍色靜謐</h2>
+                <p class="text-slate-600 text-xl leading-relaxed mb-8">
+                    我們在淡水老街最安靜的轉角，打造了一個與世隔絕的空間。這裡沒有喧囂，只有磨豆機的節奏與河水拍打岸邊的聲音。
+                </p>
+                <p class="text-slate-600 text-xl leading-relaxed">
+                    每一杯咖啡都經過三次人工挑豆，只為了確保您品嚐到的，是最純粹的淡水風景。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色介紹 -->
+    <section id="features" class="py-32 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-black text-blue-950 mb-4">為什麼選擇我們？</h2>
+                <div class="w-20 h-1.5 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white p-10 rounded-3xl shadow-lg border-b-8 border-transparent hover:border-blue-600 transition-all hover:-translate-y-2">
+                    <div class="text-blue-600 mb-6"><i data-lucide="waves" class="w-10 h-10"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-950">夕陽特等席</h3>
+                    <p class="text-slate-500 leading-relaxed">正對觀音山，全店落地窗設計，捕捉淡水最美的日落時分。</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-lg border-b-8 border-transparent hover:border-blue-600 transition-all hover:-translate-y-2">
+                    <div class="text-blue-600 mb-6"><i data-lucide="wifi" class="w-10 h-10"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-950">工作友善區</h3>
+                    <p class="text-slate-500 leading-relaxed">提供全店高速 Wi-Fi 與獨立插座，讓靈感在河浪聲中湧現。</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-lg border-b-8 border-transparent hover:border-blue-600 transition-all hover:-translate-y-2">
+                    <div class="text-blue-600 mb-6"><i data-lucide="heart" class="w-10 h-10"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-950">寵物友善空間</h3>
+                    <p class="text-slate-500 leading-relaxed">我們歡迎您的毛小孩，並提供專屬的河畔寵物休息區。</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-lg border-b-8 border-transparent hover:border-blue-600 transition-all hover:-translate-y-2">
+                    <div class="text-blue-600 mb-6"><i data-lucide="users" class="w-10 h-10"></i></div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-950">藝文沙龍</h3>
+                    <p class="text-slate-500 leading-relaxed">不定期舉辦週末爵士演出與在地藝術家攝影展。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜單展示 -->
+    <section id="menu" class="py-32 bg-blue-950 text-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <span class="text-blue-400 font-bold tracking-widest">SIGNATURE</span>
+                <h2 class="text-5xl font-black mt-2">職人手作清單</h2>
+            </div>
+            <div class="grid gap-10">
+                <!-- 品項 1 -->
+                <div class="flex flex-col md:flex-row justify-between md:items-center group">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors">淡水暮色拿鐵</h3>
+                            <div class="flex-1 border-t border-white/10 mx-4 hidden md:block"></div>
+                        </div>
+                        <p class="text-white/60 mt-2 text-lg">選用職人中深焙豆，搭配在地濃純鮮乳，呈現如夕陽般的經典漸層。</p>
+                    </div>
+                    <div class="text-3xl font-black text-blue-400 mt-4 md:mt-0 md:ml-10 whitespace-nowrap">NT$ 160</div>
+                </div>
+                <!-- 品項 2 -->
+                <div class="flex flex-col md:flex-row justify-between md:items-center group">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors">河畔手沖單品</h3>
+                            <div class="flex-1 border-t border-white/10 mx-4 hidden md:block"></div>
+                        </div>
+                        <p class="text-white/60 mt-2 text-lg">嚴選莊園級咖啡豆，純淨水質萃取出清爽的花果香氣與乾淨餘韻。</p>
+                    </div>
+                    <div class="text-3xl font-black text-blue-400 mt-4 md:mt-0 md:ml-10 whitespace-nowrap">NT$ 180</div>
+                </div>
+                <!-- 品項 3 -->
+                <div class="flex flex-col md:flex-row justify-between md:items-center group">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors">海風鹽焦糖戚風</h3>
+                            <div class="flex-1 border-t border-white/10 mx-4 hidden md:block"></div>
+                        </div>
+                        <p class="text-white/60 mt-2 text-lg">微鹹的自製焦糖奶油搭配蓬鬆組織，如淡水河畔徐徐吹來的清爽海風。</p>
+                    </div>
+                    <div class="text-3xl font-black text-blue-400 mt-4 md:mt-0 md:ml-10 whitespace-nowrap">NT$ 140</div>
+                </div>
+                <!-- 品項 4 -->
+                <div class="flex flex-col md:flex-row justify-between md:items-center group">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-4">
+                            <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors">藍色眼淚蘇打</h3>
+                            <div class="flex-1 border-t border-white/10 mx-4 hidden md:block"></div>
+                        </div>
+                        <p class="text-white/60 mt-2 text-lg">天然蝶豆花與特製低糖氣泡水，交織出夢幻的湛藍視覺饗宴。</p>
+                    </div>
+                    <div class="text-3xl font-black text-blue-400 mt-4 md:mt-0 md:ml-10 whitespace-nowrap">NT$ 150</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 河畔寫真 -->
+    <section id="gallery" class="py-32 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <span class="text-blue-600 font-bold tracking-widest uppercase">Gallery</span>
+                    <h2 class="text-4xl font-black text-blue-950 mt-2">河畔角落</h2>
+                </div>
+                <p class="text-slate-400 font-medium hidden md:block">#TamsuiCafe #SunsetMoments</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative overflow-hidden rounded-2xl aspect-square group">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125" alt="Gallery">
+                    <div class="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl aspect-square group">
+                    <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125" alt="Gallery">
+                    <div class="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl aspect-square group">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125" alt="Gallery">
+                    <div class="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl aspect-square group">
+                    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125" alt="Gallery">
+                    <div class="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="camera" class="text-white w-8 h-8"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 好評與訂位 -->
+    <section class="py-32 bg-blue-600 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full -mr-48 -mt-48 blur-3xl opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="space-y-8 text-white">
+                    <h2 class="text-4xl font-black">聽聽客人的聲音</h2>
+                    <div class="grid gap-6 text-slate-800 text-left">
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-white">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-lg italic mb-4">"這裡的拿鐵是我喝過最細緻的，搭配河景真的可以坐一整個下午。"</p>
+                            <p class="text-blue-100 font-bold">— 張小姐</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-white">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-lg italic mb-4">"網路很穩，還有插座，對於需要帶電腦工作的我來說簡直是天堂。"</p>
+                            <p class="text-blue-100 font-bold">— Kevin</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-12 rounded-[3rem] shadow-2xl text-center">
+                    <h3 class="text-3xl font-black text-blue-950 mb-4">預約今日夕陽</h3>
+                    <p class="text-slate-500 mb-10">週末人潮較多，建議提前預約窗邊席次</p>
+                    <button class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-xl hover:bg-blue-700 transition-all shadow-xl">
+                        立即線上訂位
+                    </button>
+                    <div class="mt-8 flex justify-center space-x-8 text-slate-400 text-sm">
+                        <div class="flex items-center"><i data-lucide="star" class="mr-2 w-4 h-4"></i> 4.9 Google</div>
+                        <div class="flex items-center"><i data-lucide="heart" class="mr-2 w-4 h-4"></i> 1k+ Likes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡資訊 -->
+    <section id="contact" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-blue-950 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                    <i data-lucide="map-pin"></i>
+                </div>
+                <h4 class="text-xl font-bold text-blue-950 mb-2">地址</h4>
+                <p class="text-slate-500">新北市淡水區中正路 123 號<br />捷運站步行 10 分鐘</p>
+            </div>
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-blue-950 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                    <i data-lucide="clock"></i>
+                </div>
+                <h4 class="text-xl font-bold text-blue-950 mb-2">營業時間</h4>
+                <p class="text-slate-500">平日 11:00 - 20:00<br />假日 10:00 - 21:00</p>
+            </div>
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-blue-950 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                    <i data-lucide="phone"></i>
+                </div>
+                <h4 class="text-xl font-bold text-blue-950 mb-2">聯繫</h4>
+                <p class="text-slate-500">(02) 2626-XXXX<br />hello@tamsuicafe.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-blue-950 text-white py-20 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+            <div>
+                <h2 class="text-3xl font-black tracking-[0.3em] mb-4 text-blue-400">淡水咖啡廳</h2>
+                <p class="text-white/40 max-w-sm font-light leading-relaxed">我們在河畔等待每一位喜愛咖啡的靈魂。讓藍色不再是憂鬱，而是平靜與自在。</p>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-6">
+                <div class="flex space-x-6">
+                    <a href="#" class="w-14 h-14 border border-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all">
+                        <i data-lucide="facebook"></i>
+                    </a>
+                    <a href="#" class="w-14 h-14 border border-white/10 rounded-full flex items-center justify-center hover:bg-blue-500 transition-all">
+                        <i data-lucide="instagram"></i>
+                    </a>
+                </div>
+                <p class="text-white/20 text-xs tracking-widest uppercase italic">© 2026 TAMSUI CAFE. Breathed by the river.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 圖標
+        lucide.createIcons();
+
+        // 導覽列捲動效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('nav-transparent');
+                navbar.classList.add('nav-solid');
+            } else {
+                navbar.classList.remove('nav-solid');
+                navbar.classList.add('nav-transparent');
+            }
+        });
+
+        // 行動版選單開關
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('mobile-menu-open');
+            // 切換圖標 (簡易切換方式)
+            if (isOpen) {
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // 點擊選單後自動關閉選單
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('mobile-menu-open');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+    </script>
+</body>
+</html>
